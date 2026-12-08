@@ -6,19 +6,20 @@ class Category{
     required this.imageUrl,
     required this.description,
   });
-// Object Creation 
+
+
   final String id;
   final String name;
   final String imageUrl;
   final String description;
 
 //It turns a categoriy from API into category object 
-  factory Category.fromJson(Map<String, dynamic> json) {// as string because It allows even the null values or signs without crashing .
+  factory Category.fromJson(Map<String, dynamic> json) {// as string? because It allows even the null values  without crashing .
     return Category( 
-      id: json['idCategory'] as String,
-      name: json['strCategory'] as String,
-      imageUrl: json['strCategoryThumb'] as String,
-      description: json['strCategoryDescription'] as String,
+      id: json['idCategory'] as String? ?? '', // If the value is null, it will use an empty string as a default value.
+      name: json['strCategory'] as String? ?? '',
+      imageUrl: json['strCategoryThumb'] as String? ?? '',
+      description: json['strCategoryDescription'] as String? ?? '',
     );
   }
 }
