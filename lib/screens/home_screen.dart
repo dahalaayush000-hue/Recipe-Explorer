@@ -128,7 +128,7 @@ class _MyHomePageState extends State<MyHomePage> {
                     Icons.search,
                   ), // Search icon at the beginning of the search bar
                   filled: true,
-                  fillColor: Colors.white,
+                  fillColor: kCardColor,
 
                   border: OutlineInputBorder(
                     // Outline border for the search bar
