@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/recipe_card.dart';
+import '../services/meal_api.dart';
+import '../services/meal_exception.dart';
+
+import '../widgets/error_view.dart';
+import '../models/meal.dart';
 
 // HOME PAGE
 class MyHomePage extends StatefulWidget {
@@ -14,8 +19,48 @@ class MyHomePage extends StatefulWidget {
 
 // HOME PAGE STATE
 class _MyHomePageState extends State<MyHomePage> {
+   // DATA FOR THE SCREEN
+  List<Meal> meals = []; // recipes from the API, empty until loaded
+  bool isLoading = true; // true while waiting for the API
+  String? errorMessage; // null = no error, otherwise the message to show
+
+  @override
+  void initState() {
+    super.initState(); // always call this first
+    loadMeals(); // start loading recipes right away
+  }
+
+  //----------- LOAD RECIPES FROM THE API
+  Future<void> loadMeals() async {
+    setState(() {
+      isLoading = true; // show the spinner
+      errorMessage = null; // clear any old error (needed for Try again)
+    });
+
+    try {
+      final result = await MealApi().searchMeals(''); // empty search = list of meals
+
+      setState(() {
+        meals = result;
+        isLoading = false;
+      });
+    } on MealException catch (e) {
+      setState(() {
+        errorMessage = e.message; // friendly message from MealApi
+        isLoading = false;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+     if (errorMessage != null) { //show the full error screen instead of Home
+      return ErrorView(
+        message: errorMessage!, // ! = it's not null
+        onRetry: loadMeals, // Try again = load again
+      );
+    }
+
     return Scaffold(
       // APP BAR
       appBar: AppBar(
@@ -94,13 +139,28 @@ class _MyHomePageState extends State<MyHomePage> {
               ),
 
               const SizedBox(height: 10),
-              //--------------------Dispplaying the reusable RecipeCard widget--------------------
-              RecipeCard(
-                imageUrl: 'https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg',
-                title: 'Teriyaki Chicken Casserole',
-                onTap: () {},
-              ), // Using the reusable RecipeCard widget
-            ],
+                            const SizedBox(height: 10),
+
+              // RECIPES: spinner while loading, then the list
+              Expanded(
+                child: isLoading
+                    ? const Center(child: CircularProgressIndicator())
+                    : ListView.builder(
+                        itemCount: meals.length, // one card per meal
+                        itemBuilder: (context, index) {
+                          final meal = meals[index];
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 15), // space between cards
+                            child: RecipeCard(
+                              imageUrl: meal.imageUrl,
+                              title: meal.title,
+                              onTap: () {}, 
+                            ),
+                          );
+                        },
+                      ),
+              ),
+            ],   
           ),
         ),
       ),
