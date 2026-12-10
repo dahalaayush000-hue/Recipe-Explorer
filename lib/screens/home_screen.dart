@@ -21,10 +21,11 @@ class MyHomePage extends StatefulWidget {
 
 // HOME PAGE STATE
 class _MyHomePageState extends State<MyHomePage> {
-   // DATA FOR THE SCREEN
+  // DATA FOR THE SCREEN
   List<Meal> meals = []; // recipes from the API, empty until loaded
   bool isLoading = true; // true while waiting for the API
   String? errorMessage; // null = no error, otherwise the message to show
+  String searchText = ''; // what the user searched for, '' = show popular recipes
 
   @override
   void initState() {
@@ -40,7 +41,7 @@ class _MyHomePageState extends State<MyHomePage> {
     });
 
     try {
-      final result = await MealApi().searchMeals(''); // empty search = list of meals
+            final result = await MealApi().searchMeals(searchText); // '' = popular, otherwise search
 
       setState(() {
         meals = result;
@@ -56,7 +57,8 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
-     if (errorMessage != null) { //show the full error screen instead of Home
+    if (errorMessage != null) {
+      //show the full error screen instead of Home
       return ErrorView(
         message: errorMessage!, // ! = it's not null
         onRetry: loadMeals, // Try again = load again
@@ -114,6 +116,11 @@ class _MyHomePageState extends State<MyHomePage> {
               // SEARCH BAR
               TextField(
                 //New concept: TextField widget for user input
+                onSubmitted: (text) {
+                  // runs when the user presses Enter / Search on the keyboard
+                  searchText = text.trim();
+                  loadMeals();
+                },
                 decoration: InputDecoration(
                   hintText: 'Search for recipes...', // Placeholder text for the search bar
                   prefixIcon: const Icon(
@@ -131,8 +138,9 @@ class _MyHomePageState extends State<MyHomePage> {
               ),
 
               const SizedBox(height: 30),
-              const Text(
-                'Popular Recipes',
+               Text(// no const anymore: the text now changes
+               searchText.isEmpty ? 'Popular Recipes' 
+               : 'Search Results for "$searchText"',
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
@@ -141,18 +149,28 @@ class _MyHomePageState extends State<MyHomePage> {
               ),
 
               const SizedBox(height: 10),
-                            const SizedBox(height: 10),
+              const SizedBox(height: 10),
 
               // RECIPES: spinner while loading, then the list
               Expanded(
                 child: isLoading
-                    ? const Center(child: CircularProgressIndicator())
+                    ? const Center(child: CircularProgressIndicator()) //loading
+                    : meals.isEmpty
+                        ?  Center(// search found no results
+                            child: Text(
+                              'No recipes found for "$searchText".',
+                              style: const TextStyle(fontSize: 18),
+                            ),
+                          )
+
                     : ListView.builder(
                         itemCount: meals.length, // one card per meal
                         itemBuilder: (context, index) {
                           final meal = meals[index];
                           return Padding(
-                            padding: const EdgeInsets.only(bottom: 15), // space between cards
+                            padding: const EdgeInsets.only(
+                              bottom: 15,
+                            ), // space between cards
                             child: RecipeCard(
                               imageUrl: meal.imageUrl,
                               title: meal.title,
@@ -161,16 +179,17 @@ class _MyHomePageState extends State<MyHomePage> {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) => DetailScreen(meal: meal),
+                                    builder: (context) =>
+                                        DetailScreen(meal: meal),
                                   ),
                                 );
-                              }, 
+                              },
                             ),
                           );
                         },
                       ),
               ),
-            ],   
+            ],
           ),
         ),
       ),
