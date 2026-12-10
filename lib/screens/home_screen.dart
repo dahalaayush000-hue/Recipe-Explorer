@@ -7,6 +7,8 @@ import '../services/meal_exception.dart';
 import '../widgets/error_view.dart';
 import '../models/meal.dart';
 
+import 'detail_screen.dart';
+
 // HOME PAGE
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
@@ -154,7 +156,15 @@ class _MyHomePageState extends State<MyHomePage> {
                             child: RecipeCard(
                               imageUrl: meal.imageUrl,
                               title: meal.title,
-                              onTap: () {}, 
+                              onTap: () {
+                                // Navigate to the detail screen when a recipe card is tapped
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => DetailScreen(meal: meal),
+                                  ),
+                                );
+                              }, 
                             ),
                           );
                         },
