@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'screens/home_screen.dart';
+import 'utilities/constants.dart';
 void main() {
   runApp(const MyApp());
 }
@@ -17,7 +18,7 @@ class MyApp extends StatelessWidget {
 
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFCC6848),
+          seedColor: kSeedColor,
         ),
       ),
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../utilities/constants.dart';
 
 // Full screen shown when recipes can't be loaded.
 // Shows an icon, a short message and a "Try again" button.
@@ -22,7 +23,7 @@ class ErrorView extends StatelessWidget {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        color: Colors.orange.shade50, 
+        color: kBackgroundColor, 
 
         child: Padding(
           padding: const EdgeInsets.all(30),
@@ -54,7 +55,7 @@ class ErrorView extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black,
+                  color: kTextColor,
                 ),
               ),
 
@@ -66,7 +67,7 @@ class ErrorView extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 16,
-                  color: Colors.black54, 
+                  color: kSecondaryTextColor, 
                 ),
               ),
 
@@ -79,7 +80,7 @@ class ErrorView extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 12),
                   decoration: BoxDecoration(
-                    color: Colors.orange,
+                    color: kPrimaryColor,
                     borderRadius: BorderRadius.circular(10), // same radius as the search bar
                   ),
 

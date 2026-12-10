@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../utilities/constants.dart';
 
 //Reusable Recipe Card Widget
 class RecipeCard extends StatelessWidget {
@@ -19,7 +20,7 @@ class RecipeCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: kBackgroundColor,
           borderRadius: BorderRadius.circular(10),
           boxShadow: [
             BoxShadow(

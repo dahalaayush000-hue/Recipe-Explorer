@@ -8,6 +8,7 @@ import '../widgets/error_view.dart';
 import '../models/meal.dart';
 
 import 'detail_screen.dart';
+import '../utilities/constants.dart';
 
 // HOME PAGE
 class MyHomePage extends StatefulWidget {
@@ -68,8 +69,8 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       // APP BAR
       appBar: AppBar(
-        backgroundColor: Colors.orange.shade50,
-        foregroundColor: Colors.black,
+        backgroundColor: kBackgroundColor,
+        foregroundColor: kTextColor,
 
         title: Text(
           widget.title,
@@ -83,7 +84,7 @@ class _MyHomePageState extends State<MyHomePage> {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        color: Colors.orange.shade50,
+        color: kBackgroundColor,
 
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -100,7 +101,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black,
+                  color: kTextColor,
                 ),
               ),
 
@@ -108,7 +109,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
               const Text(
                 'Find your next favourite recipe',
-                style: TextStyle(fontSize: 18, color: Colors.black),
+                style: TextStyle(fontSize: 18, color: kTextColor),
               ),
 
               const SizedBox(height: 30),
@@ -144,7 +145,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                  color: kTextColor,
                 ),
               ),
 

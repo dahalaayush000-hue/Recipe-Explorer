@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/meal.dart';
+import '../utilities/constants.dart';
 
 // DETAIL PAGE
 class DetailScreen extends StatelessWidget {
@@ -13,15 +14,15 @@ class DetailScreen extends StatelessWidget {
     return Scaffold(
       // APP BAR
       appBar: AppBar(
-        backgroundColor: Colors.orange.shade50,
-        foregroundColor: Colors.black,
+        backgroundColor: kBackgroundColor,
+        foregroundColor: kTextColor,
         title: Text(meal.title),
         elevation: 0,
       ),
 
       // BODY
       body: Container(
-        color: Colors.orange.shade50,
+        color: kBackgroundColor,
 
         child: ListView(
           // ListView so long recipes can scroll
@@ -47,7 +48,7 @@ class DetailScreen extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black,
+                      color: kTextColor,
                     ),
                   ),
 
@@ -56,7 +57,7 @@ class DetailScreen extends StatelessWidget {
                   // CATEGORY AND AREA, e.g. "Dessert • Spanish"
                   Text(
                     '${meal.category} • ${meal.area}',
-                    style: const TextStyle(fontSize: 16, color: Colors.black54),
+                    style: const TextStyle(fontSize: 16, color: kSecondaryTextColor),
                   ),
 
                   const SizedBox(height: 25),
