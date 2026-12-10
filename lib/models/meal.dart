@@ -28,7 +28,7 @@ class Meal {
       if (ingredient != null && ingredient.trim().isNotEmpty) {
         // check if the ingredient is not null and not empty after removing spaces.
         ingredients.add(
-          '${measure ?? ''} $ingredient'.trim(),
+          '${measure?.trim() ?? ''} ${ingredient.trim()}'.trim(),// trims extra spaces from the API, e.g. "100g Sugar"
         ); //example: "1 cup sugar" or "sugar" if measure is null.
       }
     }
