@@ -9,7 +9,8 @@ All recipe data comes from TheMealDB API.
 
 ## Flutter version
 
-Flutter 3.13.5  • channel stable
+Flutter 3.47.7  • channel stable • 
+https://github.com/flutter/flutter.git
 
 ## Features
 
@@ -39,6 +40,10 @@ Flutter 3.13.5  • channel stable
 | Favorites | About | No internet |
 |-----------|-------|-------------|
 | ![Favorites](screenshots/favorites.png) | ![About](screenshots/about.png) | ![Error](screenshots/error.png) |
+
+
+
+
 ## Optional extensions
 
 None
