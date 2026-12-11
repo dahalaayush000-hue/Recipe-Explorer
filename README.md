@@ -1,17 +1,44 @@
-# recipe_explorer
+# Savour
 
-A new Flutter project.
+A recipe app made with Flutter for the Mobile App Design final project (2026-2).
+You can browse meals by category, search for meals, read the full recipe, and save favorites on your phone.
+All recipe data comes from TheMealDB API.
 
-## Getting Started
+**Name:** Aayush Dahal
+**Student ID:** 2024991017
 
-This project is a starting point for a Flutter application.
+## Flutter version
 
-A few resources to get you started if this is your first Flutter project:
+Flutter 3.13.5  • channel stable
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Features
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Home screen with all meal categories in a grid
+- Meal list screen for each category
+- Detail screen with image, category, area, ingredients and instructions
+- Search screen with a message when nothing is found
+- Favorites with a heart button, saved with shared_preferences (they stay after closing the app)
+- Bottom navigation bar with Home, Search and Favorites
+- Loading spinner, and an error screen with a Try again button when there is no internet
+- About screen with my name, student ID and photo
+
+## How to run
+
+1. Clone the repository
+2. Open the project folder in VS Code
+3. Run `flutter pub get`
+4. Start an Android or iOS emulator
+5. Run `flutter run`
+
+## Screenshots
+
+| Home | Search | Detail |
+|------|--------|--------|
+| ![Home](screenshots/home.png) | ![Search](screenshots/search.png) | ![Detail](screenshots/detail.png) |
+
+| Favorites | About | No internet |
+|-----------|-------|-------------|
+| ![Favorites](screenshots/favorites.png) | ![About](screenshots/about.png) | ![Error](screenshots/error.png) |
+## Optional extensions
+
+None
