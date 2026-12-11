@@ -5,6 +5,7 @@ import '../utilities/constants.dart';
 import '../services/meal_api.dart';
 import '../services/meal_exception.dart';
 import '../widgets/error_view.dart';
+import '../services/favorites_storage.dart';
 
 // DETAIL PAGE
 class DetailScreen extends StatefulWidget {
@@ -21,6 +22,7 @@ class _DetailScreenState extends State<DetailScreen> {
   Meal? fullMeal; // the complete recipe, null until the API answers
   bool isLoading = true; // true at start because loading begins right away
   String? errorMessage; // null means no error
+  bool isFavorite = false; // true if the user has saved this meal
 
   @override
   void initState() {
@@ -40,8 +42,11 @@ class _DetailScreenState extends State<DetailScreen> {
         widget.meal.id,
       ); // lookup.php?i=id
 
+      final saved = await FavoritesStorage().isFavorite(widget.meal.id); // already a favorite?
+
       setState(() {
         fullMeal = result;
+        isFavorite = saved; // show the right heart when the screen opens
         isLoading = false;
       });
     } on MealException catch (e) {
@@ -51,6 +56,18 @@ class _DetailScreenState extends State<DetailScreen> {
       });
     }
   }
+
+  //----------- ADD OR REMOVE THIS MEAL FROM FAVORITES
+  Future<void> toggleFavorite() async {
+    await FavoritesStorage().toggleFavorite(fullMeal!); // save or remove on the device
+    setState(() {
+      isFavorite = !isFavorite; // ! = flip true to false, false to true
+    });
+  }
+
+
+
+
 
   Widget build(BuildContext context) {
     //if there is an error, show the full error screen
@@ -83,6 +100,14 @@ class _DetailScreenState extends State<DetailScreen> {
         backgroundColor: kBackgroundColor,
         foregroundColor: kTextColor,
         title: Text(meal.title),
+                actions: [
+          // HEART BUTTON: filled = saved, outline = not saved
+          IconButton(
+            icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
+            color: kPrimaryColor,
+            onPressed: toggleFavorite,
+          ),
+        ],
         elevation: 0,
       ),
 

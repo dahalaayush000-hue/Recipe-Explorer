@@ -44,4 +44,14 @@ class Meal {
       ingredients: ingredients,
     );
   }
+
+  //It turns a meal object back into a map, so it can be saved as text in shared_preferences.
+  //We use the same keys as the API, so Meal.fromJson can read it back later.
+  Map<String, dynamic> toJson() {
+    return {
+      'idMeal': id,
+      'strMeal': title,
+      'strMealThumb': imageUrl,
+    };
+  }
 }
