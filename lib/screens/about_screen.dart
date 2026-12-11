@@ -50,7 +50,7 @@ class AboutScreen extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: kTextColor),
             ),
             const Text(
-              'Mobile App Design final project, 2026-2',
+              'Mobile App Design final project',
               style: TextStyle(fontSize: 16, color: kSecondaryTextColor),
             ),
             const Text(

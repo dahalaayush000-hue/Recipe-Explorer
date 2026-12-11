@@ -1,6 +1,6 @@
 # Savour
 
-A recipe app made with Flutter for the Mobile App Design final project (2026-2).
+A recipe app made with Flutter for the Mobile App Design final project.
 You can browse meals by category, search for meals, read the full recipe, and save favorites on your phone.
 All recipe data comes from TheMealDB API.
 
