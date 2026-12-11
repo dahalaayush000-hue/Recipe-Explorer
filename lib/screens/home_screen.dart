@@ -6,6 +6,7 @@ import '../services/meal_exception.dart';
 import '../utilities/constants.dart';
 import '../widgets/error_view.dart';
 import 'meal_list_screen.dart';
+import 'about_screen.dart';
 
 //It shows all meal categories from the API in a grid.
 class HomeScreen extends StatefulWidget {
@@ -66,7 +67,20 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const Text(
           'Savour',
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          
         ),
+        actions: [
+          // INFO BUTTON: opens the About page
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AboutScreen()),
+              );
+            },
+          ),
+        ],
         elevation: 0,
       ),
       body: Container(
