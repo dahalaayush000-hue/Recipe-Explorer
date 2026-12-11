@@ -2,15 +2,81 @@ import 'package:flutter/material.dart';
 
 import '../models/meal.dart';
 import '../utilities/constants.dart';
+import '../services/meal_api.dart';
+import '../services/meal_exception.dart';
+import '../widgets/error_view.dart';
 
 // DETAIL PAGE
-class DetailScreen extends StatelessWidget {
+class DetailScreen extends StatefulWidget {
   const DetailScreen({super.key, required this.meal});
 
   final Meal meal;
 
   @override
+  State<DetailScreen> createState() => _DetailScreenState();
+}
+
+class _DetailScreenState extends State<DetailScreen> {
+  // DATA FOR THE SCREEN
+  Meal? fullMeal; // the complete recipe, null until the API answers
+  bool isLoading = true; // true at start because loading begins right away
+  String? errorMessage; // null means no error
+
+  @override
+  void initState() {
+    super.initState(); // always first
+    loadDetail(); //start loading the full recipe when the screen opens
+  }
+
+  //----------- LOAD THE FULL RECIPE BY ID
+  Future<void> loadDetail() async {
+    setState(() {
+      isLoading = true; // show the spinner
+      errorMessage = null; // remove old error so Try again starts clean
+    });
+
+    try {
+      final result = await MealApi().fetchMealDetail(
+        widget.meal.id,
+      ); // lookup.php?i=id
+
+      setState(() {
+        fullMeal = result;
+        isLoading = false;
+      });
+    } on MealException catch (e) {
+      setState(() {
+        errorMessage = e.message;
+        isLoading = false;
+      });
+    }
+  }
+
   Widget build(BuildContext context) {
+    //if there is an error, show the full error screen
+    if (errorMessage != null) {
+      return ErrorView(message: errorMessage!, onRetry: loadDetail);
+    }
+
+    //while loading, show the meal name and a spinner
+    if (isLoading) {
+      return Scaffold(
+        appBar: AppBar(
+          backgroundColor: kBackgroundColor,
+          foregroundColor: kTextColor,
+          title: Text(
+            widget.meal.title,
+          ), // we already know the name from the list
+          elevation: 0,
+        ),
+        body: Container(
+          color: kBackgroundColor,
+          child: const Center(child: CircularProgressIndicator()),
+        ),
+      );
+    }
+
+    final meal = fullMeal!; // ! = loading is done, so fullMeal is not null here
     return Scaffold(
       // APP BAR
       appBar: AppBar(
@@ -57,7 +123,10 @@ class DetailScreen extends StatelessWidget {
                   // CATEGORY AND AREA, e.g. "Dessert • Spanish"
                   Text(
                     '${meal.category} • ${meal.area}',
-                    style: const TextStyle(fontSize: 16, color: kSecondaryTextColor),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      color: kSecondaryTextColor,
+                    ),
                   ),
 
                   const SizedBox(height: 25),
