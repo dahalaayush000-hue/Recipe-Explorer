@@ -66,8 +66,8 @@ class _MealListScreenState extends State<MealListScreen> {
     return Scaffold(
       // APP BAR
       appBar: AppBar(
-        backgroundColor: kBackgroundColor,
-        foregroundColor: kTextColor,
+        
+        
         title: Text(widget.category.name), // example: Beef
         elevation: 0,
       ),

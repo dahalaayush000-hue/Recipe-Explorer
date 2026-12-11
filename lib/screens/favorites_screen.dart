@@ -38,8 +38,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: kBackgroundColor,
-        foregroundColor: kTextColor,
+        
+        
         title: const Text(
           'Savour',
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),

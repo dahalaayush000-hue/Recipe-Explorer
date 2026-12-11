@@ -22,6 +22,12 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(
           seedColor: kSeedColor,
         ),
+         appBarTheme: const AppBarTheme(  // APP BAR STYLE FOR ALL SCREENS------------------
+          backgroundColor: kAppBarColor, 
+          foregroundColor: Colors.white, // title, back arrow and icons in white
+          centerTitle: true, // title in the middle
+          elevation: 0,
+        ),
       ),
 
       home: const MainScreen(),

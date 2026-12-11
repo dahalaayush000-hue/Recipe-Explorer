@@ -79,8 +79,8 @@ class _DetailScreenState extends State<DetailScreen> {
     if (isLoading) {
       return Scaffold(
         appBar: AppBar(
-          backgroundColor: kBackgroundColor,
-          foregroundColor: kTextColor,
+          
+          
           title: Text(
             widget.meal.title,
           ), // we already know the name from the list
@@ -97,14 +97,13 @@ class _DetailScreenState extends State<DetailScreen> {
     return Scaffold(
       // APP BAR
       appBar: AppBar(
-        backgroundColor: kBackgroundColor,
-        foregroundColor: kTextColor,
+        
+        
         title: Text(meal.title),
                 actions: [
           // HEART BUTTON: filled = saved, outline = not saved
           IconButton(
             icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
-            color: kPrimaryColor,
             onPressed: toggleFavorite,
           ),
         ],

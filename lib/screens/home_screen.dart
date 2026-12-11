@@ -61,8 +61,8 @@ class _HomeScreenState extends State<HomeScreen> {
     }
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: kBackgroundColor,
-        foregroundColor: kTextColor,
+        
+        
         title: const Text(
           'Savour',
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),

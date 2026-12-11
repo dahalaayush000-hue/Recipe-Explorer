@@ -69,8 +69,8 @@ class _SearchScreenState extends State<SearchScreen> {
     return Scaffold(
       // APP BAR
       appBar: AppBar(
-        backgroundColor: kBackgroundColor,
-        foregroundColor: kTextColor,
+        
+        
 
         title: Text(
           widget.title,
